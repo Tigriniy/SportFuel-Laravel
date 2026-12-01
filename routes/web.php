@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CatalogReferenceController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CheckoutController;
@@ -94,4 +95,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can:manage-orders'])->where(['order' => '[0-9]+'])->group(function () {
     Route::resource('orders', AdminOrderController::class)->only(['index', 'show', 'update', 'destroy']);
+});
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can:manage-users'])->group(function () {
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::patch('/users/{user}', [AdminUserController::class, 'update'])->whereNumber('user')->name('users.update');
 });

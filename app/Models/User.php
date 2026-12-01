@@ -18,6 +18,12 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLES = [
+        'user' => 'Покупатель',
+        'manager' => 'Менеджер',
+        'admin' => 'Администратор',
+    ];
+
     public function favorites(): HasMany
     {
         return $this->hasMany(Favorite::class);
@@ -48,6 +54,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_blocked' => 'boolean',
         ];
     }
 }

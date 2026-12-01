@@ -20,6 +20,9 @@
             @can('manage-orders')
                 <a href="{{ route('admin.orders.index') }}">Заказы</a>
             @endcan
+            @can('manage-users')
+                <a href="{{ route('admin.users.index') }}">Пользователи</a>
+            @endcan
             <a href="{{ route('catalog') }}">Магазин</a>
             <a href="{{ route('profile') }}">Личный кабинет</a>
         </nav>
