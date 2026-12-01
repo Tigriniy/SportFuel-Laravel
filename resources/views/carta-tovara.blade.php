@@ -14,7 +14,6 @@
 </head>
 <body>
 
-<!-- === HEADER ===== -->
 <header class="header">
   <div class="header__inner">
     <a href="{{ url('index.html') }}" class="header__logo">
@@ -78,7 +77,6 @@
   </div>
 </header>
 
-<!-- ========== MAIN ========== -->
 <main class="product">
   <div class="product__container">
     <nav class="breadcrumbs" aria-label="Путь к товару">
@@ -191,7 +189,6 @@
 </main>
 <script src="{{ asset('assets/js/product-gallery.js') }}" defer></script>
 
-<!-- ===== FOOTER ==== -->
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__column">

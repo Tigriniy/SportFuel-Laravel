@@ -17,7 +17,6 @@
       <h2 class="auth__title">Добро пожаловать</h2>
       <p class="auth__subtitle">Войдите или создайте новый аккаунт</p>
 
-      <!-- таб -->
       <div class="auth__tabs">
         <a href="log-in.html" class="auth__tab">Вход</a>
         <div class="auth__tab auth__tab--active">Регистрация</div>

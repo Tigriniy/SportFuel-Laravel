@@ -21,26 +21,10 @@ Route::get('/favorite.html', [FavoriteController::class, 'index'])->name('favori
 Route::get('/cart.html', [CartController::class, 'index'])->name('cart.index');
 Route::get('/katalog.html', [CatalogController::class, 'index'])->name('catalog');
 Route::get('/products/{product:slug}', [CatalogController::class, 'show'])->name('products.show');
-Route::post('/products/{product:slug}/reviews', [ReviewController::class, 'store'])
-    ->middleware(['auth', 'auth.session', 'throttle:10,1'])->name('reviews.store');
 Route::redirect('/carta-tovara.html', '/katalog.html');
 
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can:manage-catalog'])->group(function () {
-    Route::redirect('/', '/admin/products')->name('home');
-    Route::resource('products', ProductController::class)->except('show');
-    Route::middleware('can:moderate-reviews')->group(function () {
-        Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
-        Route::patch('/reviews/{review}', [AdminReviewController::class, 'update'])->name('reviews.update');
-    });
-
-    Route::where(['kind' => 'categories|brands', 'record' => '[0-9]+'])->group(function () {
-        Route::get('/{kind}', [CatalogReferenceController::class, 'index'])->name('references.index');
-        Route::post('/{kind}', [CatalogReferenceController::class, 'store'])->name('references.store');
-        Route::get('/{kind}/{record}/edit', [CatalogReferenceController::class, 'edit'])->name('references.edit');
-        Route::patch('/{kind}/{record}', [CatalogReferenceController::class, 'update'])->name('references.update');
-        Route::delete('/{kind}/{record}', [CatalogReferenceController::class, 'destroy'])->name('references.destroy');
-    });
-});
+Route::view('/order.html', 'order');
+Route::view('/payment_and_delivery.html', 'payment_and_delivery');
 
 Route::view('/reg-in.html', 'reg-in')->name('register');
 Route::post('/register', [RegistrationController::class, 'store'])
@@ -64,7 +48,13 @@ Route::middleware('guest')->group(function () {
         ->name('password.update');
 });
 
+Route::post('/logout', [LoginController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::post('/products/{product:slug}/reviews', [ReviewController::class, 'store'])
+        ->middleware('throttle:10,1')->name('reviews.store');
     Route::post('/products/{product:slug}/favorite', [FavoriteController::class, 'store'])->name('favorites.store');
     Route::delete('/products/{product:slug}/favorite', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
     Route::post('/products/{product:slug}/cart', [CartController::class, 'store'])->name('cart.store');
@@ -84,10 +74,19 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
         ->name('profile.password.update');
 });
 
-Route::post('/logout', [LoginController::class, 'destroy'])
-    ->middleware('auth')
-    ->name('logout');
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can:manage-catalog'])->group(function () {
+    Route::redirect('/', '/admin/products')->name('home');
+    Route::resource('products', ProductController::class)->except('show');
+    Route::middleware('can:moderate-reviews')->group(function () {
+        Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
+        Route::patch('/reviews/{review}', [AdminReviewController::class, 'update'])->name('reviews.update');
+    });
 
-foreach (['order', 'payment_and_delivery'] as $page) {
-    Route::view('/'.$page.'.html', $page);
-}
+    Route::where(['kind' => 'categories|brands', 'record' => '[0-9]+'])->group(function () {
+        Route::get('/{kind}', [CatalogReferenceController::class, 'index'])->name('references.index');
+        Route::post('/{kind}', [CatalogReferenceController::class, 'store'])->name('references.store');
+        Route::get('/{kind}/{record}/edit', [CatalogReferenceController::class, 'edit'])->name('references.edit');
+        Route::patch('/{kind}/{record}', [CatalogReferenceController::class, 'update'])->name('references.update');
+        Route::delete('/{kind}/{record}', [CatalogReferenceController::class, 'destroy'])->name('references.destroy');
+    });
+});

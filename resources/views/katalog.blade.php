@@ -11,7 +11,6 @@
 </head>
 <body>
 
-<!-- === HEADER === -->
 <header class="header">
     <div class="header__inner">
         <a href="index.html" class="header__logo">
@@ -169,7 +168,6 @@
     </div>
 </main>
 
-<!-- === FOOTER === -->
 <footer class="footer">
     <div class="footer__inner">
         <div class="footer__column">

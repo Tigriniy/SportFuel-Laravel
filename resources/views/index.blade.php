@@ -11,7 +11,6 @@
 </head>
 <body>
 
-<!-- === HEADER === -->
 <header class="header">
     <div class="header__inner">
 
@@ -94,7 +93,6 @@
             </div>
         </section>
 
-        <!-- преимущества -->
         <section class="benefits">
             <div class="benefit">
                 <img src="/assets/images/systemImg/arm.svg" alt="Набор массы">
@@ -114,7 +112,6 @@
             </div>
         </section>
 
-        <!-- новинки -->
         <section class="products">
             <div class="products__header">
                 <h2 class="products__title">Новинки</h2>
@@ -166,7 +163,6 @@
     </div>
 </main>
 
-<!-- === FOOTER === -->
 <footer class="footer">
     <div class="footer__inner">
         <div class="footer__column">
