@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CatalogReferenceController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\CartController;
@@ -89,4 +90,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can
         Route::patch('/{kind}/{record}', [CatalogReferenceController::class, 'update'])->name('references.update');
         Route::delete('/{kind}/{record}', [CatalogReferenceController::class, 'destroy'])->name('references.destroy');
     });
+});
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can:manage-orders'])->where(['order' => '[0-9]+'])->group(function () {
+    Route::resource('orders', AdminOrderController::class)->only(['index', 'show', 'update', 'destroy']);
 });

@@ -12,6 +12,22 @@ class Order extends Model
 {
     public const PENDING = 'pending';
 
+    public const PROCESSING = 'processing';
+
+    public const SHIPPED = 'shipped';
+
+    public const DELIVERED = 'delivered';
+
+    public const CANCELLED = 'cancelled';
+
+    public const STATUS_LABELS = [
+        self::PENDING => 'Ожидает обработки',
+        self::PROCESSING => 'В обработке',
+        self::SHIPPED => 'Отправлен',
+        self::DELIVERED => 'Доставлен',
+        self::CANCELLED => 'Отменён',
+    ];
+
     public const FREE_DELIVERY_AT = 300000;
 
     public const DELIVERY = [
@@ -37,9 +53,16 @@ class Order extends Model
 
     public function statusLabel(): string
     {
+        return self::STATUS_LABELS[$this->status] ?? 'Статус уточняется';
+    }
+
+    public function nextStatuses(): array
+    {
         return match ($this->status) {
-            self::PENDING => 'Ожидает обработки',
-            default => 'Статус уточняется',
+            self::PENDING => [self::PROCESSING, self::CANCELLED],
+            self::PROCESSING => [self::SHIPPED, self::CANCELLED],
+            self::SHIPPED => [self::DELIVERED],
+            default => [],
         };
     }
 

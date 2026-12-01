@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') — SportFuel</title>
     <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}">
+    @stack('styles')
 </head>
 <body>
     <header class="admin-header">
@@ -15,6 +16,9 @@
             <a href="{{ route('admin.references.index', 'brands') }}">Бренды</a>
             @can('moderate-reviews')
                 <a href="{{ route('admin.reviews.index') }}">Отзывы</a>
+            @endcan
+            @can('manage-orders')
+                <a href="{{ route('admin.orders.index') }}">Заказы</a>
             @endcan
             <a href="{{ route('catalog') }}">Магазин</a>
             <a href="{{ route('profile') }}">Личный кабинет</a>
