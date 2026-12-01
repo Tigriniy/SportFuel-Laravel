@@ -110,18 +110,29 @@
   <section class="contacts-info">
     <div class="contacts-info__form-block">
       <h2 class="contacts-info__title">Напишите нам</h2>
-      <form id="contact_form" class="contacts-form">
+      <form id="contact_form" class="contacts-form" method="POST" action="{{ route('feedback.store') }}">
+        @csrf
+        @if (session('feedback_status'))
+          <p role="status">{{ session('feedback_status') }}</p>
+        @endif
+        @if ($errors->feedback->any())
+          <ul role="alert">
+            @foreach ($errors->feedback->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        @endif
         <label for="name" class="contacts-form__label">Ваше имя</label>
-        <input type="text" id="name" name="name" placeholder="Ваше имя" class="contacts-form__input" required>
+        <input type="text" id="name" name="name" maxlength="120" value="{{ is_string(old('name')) ? old('name') : '' }}" placeholder="Ваше имя" class="contacts-form__input" required>
 
         <label for="email" class="contacts-form__label">Email</label>
-        <input type="email" id="email" name="email" placeholder="your@email.com" class="contacts-form__input" required>
+        <input type="email" id="email" name="email" maxlength="254" value="{{ is_string(old('email')) ? old('email') : '' }}" placeholder="your@email.com" class="contacts-form__input" required>
 
         <label for="phone" class="contacts-form__label">Телефон</label>
-        <input type="tel" id="phone" name="phone" placeholder="+7(___)___-__-__" class="contacts-form__input">
+        <input type="tel" id="phone" name="phone" maxlength="40" value="{{ is_string(old('phone')) ? old('phone') : '' }}" placeholder="+7(___)___-__-__" class="contacts-form__input">
 
         <label for="message" class="contacts-form__label">Сообщение</label>
-        <textarea id="message" name="message" placeholder="Расскажите, чем мы можем помочь..." class="contacts-form__textarea" required></textarea>
+        <textarea id="message" name="message" placeholder="Расскажите, чем мы можем помочь..." class="contacts-form__textarea" maxlength="4000" required>{{ is_string(old('message')) ? old('message') : '' }}</textarea>
 
         <button type="submit" class="contacts-form__button">Отправить сообщение</button>
       </form>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CatalogReferenceController;
+use App\Http\Controllers\Admin\FeedbackController as AdminFeedbackController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PasswordResetController;
@@ -25,7 +27,9 @@ Route::get('/katalog.html', [CatalogController::class, 'index'])->name('catalog'
 Route::get('/products/{product:slug}', [CatalogController::class, 'show'])->name('products.show');
 Route::redirect('/carta-tovara.html', '/katalog.html');
 
-Route::view('/order.html', 'order');
+Route::view('/order.html', 'order')->name('contacts');
+Route::post('/feedback', [FeedbackController::class, 'store'])
+    ->middleware('throttle:5,1')->name('feedback.store');
 Route::view('/payment_and_delivery.html', 'payment_and_delivery');
 
 Route::view('/reg-in.html', 'reg-in')->name('register');
@@ -101,3 +105,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::patch('/users/{user}', [AdminUserController::class, 'update'])->whereNumber('user')->name('users.update');
 });
+
+Route::get('/admin/feedback', [AdminFeedbackController::class, 'index'])
+    ->middleware(['auth', 'auth.session', 'can:view-feedback'])->name('admin.feedback.index');

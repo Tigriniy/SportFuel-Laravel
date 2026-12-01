@@ -29,6 +29,8 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('manage-users', fn (User $user): bool => ! $user->is_blocked && $user->role === 'admin');
 
+        Gate::define('view-feedback', fn (User $user): bool => ! $user->is_blocked && in_array($user->role, ['admin', 'manager'], true));
+
         Gate::define('moderate-reviews', fn (User $user): bool => $user->can('manage-catalog'));
 
         ResetPassword::createUrlUsing(function (User $user, string $token): string {

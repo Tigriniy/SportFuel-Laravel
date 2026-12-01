@@ -23,6 +23,9 @@
             @can('manage-users')
                 <a href="{{ route('admin.users.index') }}">Пользователи</a>
             @endcan
+            @can('view-feedback')
+                <a href="{{ route('admin.feedback.index') }}">Обратная связь</a>
+            @endcan
             <a href="{{ route('catalog') }}">Магазин</a>
             <a href="{{ route('profile') }}">Личный кабинет</a>
         </nav>
